@@ -63,6 +63,8 @@ const groups=[
   t:'Animated Storytelling',
   d:'Stylized narrative videos combining visual identity, character consistency, pacing, motion, and cinematic composition.',
   v:[
+    ['https://youtube.com/shorts/bLtIPGX8oXo', 'Animated Story 02'],
+    ['https://youtube.com/shorts/phGjDNnTJqU', 'Animated Story 03'],
     ['https://youtube.com/shorts/nuqR70I9MZo', 'The Nonchalant Man Nobody Can Read']
   ]
 },
