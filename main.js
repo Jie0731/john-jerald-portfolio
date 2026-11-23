@@ -50,6 +50,7 @@ const groups=[
   t:'Pixar-Style AI Videos',
   d:'Character-driven stylized 3D storytelling with consistent art direction, cinematic framing, expressive motion, and scene continuity.',
   v:[
+    ['https://youtube.com/shorts/GW5OaWMyB7A', 'Stylized 3D Sample 06'],
     ['https://youtube.com/shorts/8TRVbMOZWII', 'Stylized 3D Sample 05'],
     ['https://youtube.com/shorts/PAz03gyk0ec', 'Stylized 3D Sample 04'],
     ['https://youtube.com/shorts/vQ6bT4794FY', 'Stylized 3D Sample 01'],
@@ -87,6 +88,15 @@ const groups=[
   v:[
     ['https://youtu.be/hOtrx5cbhHw', 'AI Song / Suno Sample 02'],
     ['https://youtube.com/shorts/w0Rb7vcZKoM', 'AI Song / Suno Sample 01']
+  ]
+},
+{
+  n:'07',
+  k:'AI DRAMA',
+  t:'AI Drama',
+  d:'Short AI drama stories with character-driven scenes, emotional hooks, and episodic pacing that keep viewers watching to the end.',
+  v:[
+    ['https://youtu.be/-05WsT-_xSA', 'AI Drama Sample 01']
   ]
 }
 ];
