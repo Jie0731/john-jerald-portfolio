@@ -11,6 +11,7 @@ const groups=[
   d:'Video sales letters that walk a cold viewer from problem to product to offer, built around hooks, pacing, and conversion-focused sequences.',
   v:[
     ['https://youtu.be/dZSePu2uzd8', 'VSL Sample 14'],
+    ['https://youtu.be/s1aDoxKyIfk', 'VSL Sample 15'],
     ['https://youtu.be/OIz5s4TnUOU', 'VSL Sample 12'],
     ['https://youtube.com/shorts/ecDVYdRDzgM', 'VSL Sample 13'],
     ['https://youtube.com/shorts/6G_5bIG-GMM', 'VSL Sample 01'],
