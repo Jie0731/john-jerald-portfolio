@@ -10,6 +10,7 @@ const groups=[
   t:'VSL',
   d:'Video sales letters that walk a cold viewer from problem to product to offer, built around hooks, pacing, and conversion-focused sequences.',
   v:[
+    ['https://youtu.be/dZSePu2uzd8', 'VSL Sample 14'],
     ['https://youtu.be/OIz5s4TnUOU', 'VSL Sample 12'],
     ['https://youtube.com/shorts/ecDVYdRDzgM', 'VSL Sample 13'],
     ['https://youtube.com/shorts/6G_5bIG-GMM', 'VSL Sample 01'],
@@ -31,6 +32,7 @@ const groups=[
   t:'AI UGC',
   d:'Creator-style vertical ads designed to feel native in the feed: conversational, realistic, and ready for TikTok, Reels, Shorts, and paid social.',
   v:[
+    ['https://youtube.com/shorts/Gk_ktF_UE6Q', 'UGC Sample 12'],
     ['https://youtube.com/shorts/Q6Q5rtNr7PU', 'UGC Sample 11'],
     ['https://youtube.com/shorts/WT6e9NGI0I8', 'UGC Sample 10'],
     ['https://youtube.com/shorts/IENeRNB2TTE', 'UGC Sample 09'],
