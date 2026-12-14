@@ -164,3 +164,5 @@ body.light .win-number{color:#477410}
 @media(max-width:800px){.win-proof{flex-direction:column;align-items:flex-start;gap:10px}.win-proof img{width:min(295px,100%)}.win-proof figcaption{max-width:none}}
 /* Screenshot to the right of the numbers on wide screens */
 @media(min-width:1101px){.win-card{grid-template-columns:300px 1fr;gap:48px}.win-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}.win-body>*:not(.win-proof){grid-column:1}.win-proof{grid-column:2;grid-row:1/span 3;margin:0;flex-direction:column;align-items:flex-start;gap:12px}.win-proof img{width:295px}.win-proof figcaption{max-width:295px}.win-number{font-size:clamp(64px,6.4vw,96px)}}
+.stats{grid-template-columns:repeat(4,1fr)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr);row-gap:22px}.stats>div:nth-child(2n){border-right:0}.stats>div:nth-child(2n+1){padding-left:0}.stats p{max-width:none}}
