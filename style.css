@@ -219,3 +219,4 @@ body.light .win-number{color:#477410}
 /* Cover YouTube's own play button completely */
 .vplay i{width:88px;height:88px;background:rgba(11,13,11,.92)}
 .win-video .vplay i{width:92px;height:92px}
+.vplay i{background:#121512;box-shadow:0 0 0 1px rgba(241,243,235,.08)}
