@@ -348,19 +348,31 @@ document.querySelector('#project-inquiry').addEventListener('submit', event => {
   window.open('https://wa.me/639205362516?text=' + encodeURIComponent(brief), '_blank', 'noopener,noreferrer');
 });
 
-// Winning ad: custom play / pause, YouTube UI hidden, stops after 30 seconds
+// Winning ad: custom play / pause and sound, YouTube UI hidden, stops after 30 seconds
 (function setupWinningAd() {
   const box = document.querySelector('.win-video');
   const button = box && box.querySelector('.win-play');
   if (!button) return;
   const frame = box.querySelector('iframe');
+  const sound = box.querySelector('.win-sound');
   const limit = 30;
   let player = null;
   let ready = false;
+  let muted = false;
   let timer = null;
   const setPlaying = playing => {
     box.classList.toggle('is-playing', playing);
     button.setAttribute('aria-label', playing ? 'Pause the winning ad' : 'Play the winning ad');
+  };
+  const applySound = () => {
+    if (!ready) return;
+    if (muted) player.mute();
+    else { player.unMute(); player.setVolume(100); }
+    box.classList.toggle('is-muted', muted);
+    if (sound) {
+      sound.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+      sound.setAttribute('aria-pressed', String(muted));
+    }
   };
   const watch = () => {
     clearInterval(timer);
@@ -375,21 +387,22 @@ document.querySelector('#project-inquiry').addEventListener('submit', event => {
   const connect = () => {
     player = new window.YT.Player(frame, {
       events: {
-        onReady: event => { player = event.target; ready = true; },
+        onReady: event => { player = event.target; ready = true; applySound(); },
         onStateChange: event => {
           const playing = event.data === window.YT.PlayerState.PLAYING;
           setPlaying(playing);
-          if (playing) watch();
+          if (playing) { box.classList.add('has-started'); watch(); }
           else if (event.data !== window.YT.PlayerState.BUFFERING) clearInterval(timer);
         }
       }
     });
   };
   button.addEventListener('click', () => {
-    if (!ready) { button.remove(); return; }
+    if (!ready) { button.remove(); if (sound) sound.remove(); return; }
     if (player.getPlayerState() === window.YT.PlayerState.PLAYING) player.pauseVideo();
-    else player.playVideo();
+    else { applySound(); player.playVideo(); }
   });
+  if (sound) sound.addEventListener('click', () => { muted = !muted; applySound(); });
   if (window.YT?.Player) connect();
   else {
     const previous = window.onYouTubeIframeAPIReady;
