@@ -199,3 +199,20 @@ body.light .win-number{color:#477410}
 .win-video.is-muted .win-sound .w-on{display:none}
 .win-video.is-muted .win-sound .w-off{display:inline}
 .win-sound:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+/* Custom players for every video: YouTube UI hidden, play / pause and sound only */
+.vbox{position:relative;overflow:hidden}
+.vbox iframe{position:absolute;left:0;top:-14%;width:100%;height:128%;border:0;display:block}
+.vplay{position:absolute;inset:0;z-index:2;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.vplay i{width:72px;height:72px;border-radius:50%;background:rgba(11,13,11,.72);display:grid;place-items:center;transition:opacity .2s}
+.vplay i:before{content:"";display:block;margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #f1f3eb}
+.vbox.is-playing .vplay i:before{margin-left:0;width:21px;height:24px;border:0;border-left:7px solid #f1f3eb;border-right:7px solid #f1f3eb;box-sizing:border-box}
+.vbox.is-playing .vplay i{opacity:0}
+.vbox.is-playing:hover .vplay i,.vplay:focus-visible i{opacity:1}
+.vsound{position:absolute;right:12px;bottom:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:rgba(11,13,11,.78);color:#f1f3eb;display:none;place-items:center;cursor:pointer}
+.vbox.has-started .vsound{display:grid}
+.vsound svg{width:21px;height:21px}
+.vsound .w-off{display:none}
+.vbox.is-muted .vsound .w-on{display:none}
+.vbox.is-muted .vsound .w-off{display:inline}
+.vsound:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+.win-video .vplay i{width:78px;height:78px}
