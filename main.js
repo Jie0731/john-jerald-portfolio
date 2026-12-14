@@ -347,3 +347,58 @@ document.querySelector('#project-inquiry').addEventListener('submit', event => {
   }).filter(Boolean)].join('\n');
   window.open('https://wa.me/639205362516?text=' + encodeURIComponent(brief), '_blank', 'noopener,noreferrer');
 });
+
+// Winning ad: custom play / pause, YouTube UI hidden, stops after 30 seconds
+(function setupWinningAd() {
+  const box = document.querySelector('.win-video');
+  const button = box && box.querySelector('.win-play');
+  if (!button) return;
+  const frame = box.querySelector('iframe');
+  const limit = 30;
+  let player = null;
+  let ready = false;
+  let timer = null;
+  const setPlaying = playing => {
+    box.classList.toggle('is-playing', playing);
+    button.setAttribute('aria-label', playing ? 'Pause the winning ad' : 'Play the winning ad');
+  };
+  const watch = () => {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (player && player.getCurrentTime() >= limit) {
+        clearInterval(timer);
+        player.stopVideo();
+        setPlaying(false);
+      }
+    }, 250);
+  };
+  const connect = () => {
+    player = new window.YT.Player(frame, {
+      events: {
+        onReady: event => { player = event.target; ready = true; },
+        onStateChange: event => {
+          const playing = event.data === window.YT.PlayerState.PLAYING;
+          setPlaying(playing);
+          if (playing) watch();
+          else if (event.data !== window.YT.PlayerState.BUFFERING) clearInterval(timer);
+        }
+      }
+    });
+  };
+  button.addEventListener('click', () => {
+    if (!ready) { button.remove(); return; }
+    if (player.getPlayerState() === window.YT.PlayerState.PLAYING) player.pauseVideo();
+    else player.playVideo();
+  });
+  if (window.YT?.Player) connect();
+  else {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (previous) previous(); connect(); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      document.head.appendChild(script);
+    }
+  }
+})();
