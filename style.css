@@ -191,3 +191,11 @@ body.light .win-number{color:#477410}
 .win-video.is-playing .win-play i:before{margin-left:0;width:22px;height:26px;border:0;border-left:7px solid #f1f3eb;border-right:7px solid #f1f3eb;box-sizing:border-box}
 .win-video.is-playing .win-play i{opacity:0}
 .win-video.is-playing:hover .win-play i,.win-play:focus-visible i{opacity:1}
+/* Winning ad: sound on / off button */
+.win-sound{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:rgba(11,13,11,.78);color:#f1f3eb;display:none;place-items:center;cursor:pointer}
+.win-video.has-started .win-sound{display:grid}
+.win-sound svg{width:22px;height:22px}
+.win-sound .w-off{display:none}
+.win-video.is-muted .win-sound .w-on{display:none}
+.win-video.is-muted .win-sound .w-off{display:inline}
+.win-sound:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
