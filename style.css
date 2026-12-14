@@ -157,3 +157,8 @@ body.light .win-number{color:#477410}
 .win-stats dt{font-size:13px;color:var(--muted);margin-bottom:6px}
 .win-stats dd{margin:0;font-size:26px;font-weight:600;letter-spacing:-.03em}
 @media(max-width:800px){.winning{padding-block:56px 24px}.winning-head{grid-template-columns:1fr;gap:16px;margin-bottom:26px}.win-card{grid-template-columns:1fr;gap:30px;padding:20px}.win-video{max-width:300px;width:100%;margin-inline:auto}.win-stats dd{font-size:22px}}
+.win-proof{margin:28px 0 0;display:flex;align-items:center;gap:18px}
+.win-proof a{display:block;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.win-proof img{display:block;width:220px;height:auto}
+.win-proof figcaption{font-size:13px;line-height:1.5;color:var(--muted);max-width:180px}
+@media(max-width:800px){.win-proof{flex-direction:column;align-items:flex-start;gap:10px}.win-proof img{width:min(295px,100%)}.win-proof figcaption{max-width:none}}
