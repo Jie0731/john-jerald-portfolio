@@ -216,3 +216,6 @@ body.light .win-number{color:#477410}
 .vbox.is-muted .vsound .w-off{display:inline}
 .vsound:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
 .win-video .vplay i{width:78px;height:78px}
+/* Cover YouTube's own play button completely */
+.vplay i{width:88px;height:88px;background:rgba(11,13,11,.92)}
+.win-video .vplay i{width:92px;height:92px}
