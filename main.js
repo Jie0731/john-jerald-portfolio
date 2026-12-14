@@ -6,15 +6,6 @@
 const groups=[
 {
   n:'01',
-  k:'WINNING ADS',
-  t:'Winning Ads',
-  d:'Ads I made that became winning creatives for the DTC brands I worked with.',
-  v:[
-    ['https://youtu.be/OSmxZ08jtyY', 'Winning Ad 01']
-  ]
-},
-{
-  n:'02',
   k:'VSL',
   t:'VSL',
   d:'Video sales letters that walk a cold viewer from problem to product to offer, built around hooks, pacing, and conversion-focused sequences.',
@@ -37,7 +28,7 @@ const groups=[
   ]
 },
 {
-  n:'03',
+  n:'02',
   k:'UGC / SOCIAL ADS',
   t:'AI UGC',
   d:'Creator-style vertical ads designed to feel native in the feed: conversational, realistic, and ready for TikTok, Reels, Shorts, and paid social.',
@@ -57,7 +48,7 @@ const groups=[
   ]
 },
 {
-  n:'04',
+  n:'03',
   k:'STYLIZED 3D',
   t:'Pixar-Style AI Videos',
   d:'Character-driven stylized 3D storytelling with consistent art direction, cinematic framing, expressive motion, and scene continuity.',
@@ -71,7 +62,7 @@ const groups=[
   ]
 },
 {
-  n:'05',
+  n:'04',
   k:'ANIMATION',
   t:'Animated Storytelling',
   d:'Stylized narrative videos combining visual identity, character consistency, pacing, motion, and cinematic composition.',
@@ -82,7 +73,7 @@ const groups=[
   ]
 },
   {
-  n:'06',
+  n:'05',
   k:'CLAYMATION',
   t:'Claymation AI Videos',
   d:'Clay-style AI videos with handcrafted textures, expressive motion, stop-motion-inspired animation, and consistent visual storytelling.',
@@ -93,7 +84,7 @@ const groups=[
   ]
 },
 {
-  n:'07',
+  n:'06',
   k:'AI MUSIC',
   t:'AI Song / Suno',
   d:'AI-generated songs created with Suno, paired with video storytelling.',
@@ -103,7 +94,7 @@ const groups=[
   ]
 },
 {
-  n:'08',
+  n:'07',
   k:'AI DRAMA',
   t:'AI Drama',
   d:'Short AI drama stories with character-driven scenes, emotional hooks, and episodic pacing that keep viewers watching to the end.',
@@ -178,7 +169,7 @@ const revealObserver = new IntersectionObserver(entries => {
 }, {threshold: .08});
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-const filterLabels = ['Winning Ads', 'VSL', 'AI UGC', 'Pixar-style', 'Animation', 'Claymation', 'AI Song / Suno', 'AI Drama'];
+const filterLabels = ['VSL', 'AI UGC', 'Pixar-style', 'Animation', 'Claymation', 'AI Song / Suno', 'AI Drama'];
 const filters = document.querySelector('.work-filters');
 filters.innerHTML = '<button type="button" data-filter="all" aria-pressed="true">All work</button>' +
   groups.map((g,i) => `<button type="button" data-filter="${g.n}" aria-pressed="false">${filterLabels[i] || escapeHTML(g.t)}</button>`).join('');
