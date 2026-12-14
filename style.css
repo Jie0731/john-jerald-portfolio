@@ -182,3 +182,12 @@ body.light .win-number{color:#477410}
 .win-stats dd{font-size:clamp(30px,3.3vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
 @media(min-width:1101px){.win-number{font-size:clamp(72px,7.2vw,108px)}}
 @media(max-width:800px){.win-stats dd{font-size:32px}}
+/* Winning ad: hide YouTube's own UI, show only play / pause */
+.win-video{position:relative}
+.win-video iframe{position:absolute;left:0;top:-14%;width:100%;height:128%}
+.win-play{position:absolute;inset:0;z-index:2;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.win-play i{width:78px;height:78px;border-radius:50%;background:rgba(11,13,11,.72);display:grid;place-items:center;transition:opacity .2s}
+.win-play i:before{content:"";display:block;margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #f1f3eb}
+.win-video.is-playing .win-play i:before{margin-left:0;width:22px;height:26px;border:0;border-left:7px solid #f1f3eb;border-right:7px solid #f1f3eb;box-sizing:border-box}
+.win-video.is-playing .win-play i{opacity:0}
+.win-video.is-playing:hover .win-play i,.win-play:focus-visible i{opacity:1}
