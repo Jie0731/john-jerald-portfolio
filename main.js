@@ -99,6 +99,7 @@ const groups=[
   t:'AI Drama',
   d:'Short AI drama stories with character-driven scenes, emotional hooks, and episodic pacing that keep viewers watching to the end.',
   v:[
+    ['https://youtu.be/wM-a7KDN2sE', 'AI Drama Sample 04'],
     ['https://youtu.be/PKRRoDoB5Wo', 'AI Drama Sample 02'],
     ['https://youtu.be/rY0pjzZ7fLA', 'AI Drama Sample 03'],
     ['https://youtu.be/-05WsT-_xSA', 'AI Drama Sample 01']
